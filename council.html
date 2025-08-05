@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>逐星科技社 - 理事会成员</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#69b1ff',
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .bg-glass {
+                background: rgba(15, 23, 42, 0.7);
+                backdrop-filter: blur(10px);
+            }
+            .member-card {
+                transition: all 0.3s ease;
+            }
+            .member-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(22, 93, 255, 0.1), 0 10px 10px -5px rgba(22, 93, 255, 0.04);
+            }
+            .member-avatar {
+                width: 120px;
+                height: 120px;
+                background-color: rgba(22, 93, 255, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 3rem;
+                color: #165DFF;
+                border-radius: 50%;
+                overflow: hidden;
+            }
+            .member-avatar img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .term-content {
+                display: none;
+            }
+            .term-content.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-light min-h-screen">
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-glass border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center">
+                <img src="images/第一版团标.png" alt="逐星科技社团标" class="w-20 h-15 mr-3">
+                <h1 class="text-xl font-bold">逐星科技社</h1>
+            </div>
+
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-primary transition-colors py-1">首页</a>
+                <a href="about.html" class="hover:text-primary transition-colors py-1">关于我们</a>
+                <a href="activities.html" class="hover:text-primary transition-colors py-1">社团活动</a>
+                <a href="culture.html" class="hover:text-primary transition-colors py-1">社团文化</a>
+                <a href="council.html" class="text-primary border-b-2 border-primary py-1">理事会</a>
+                <a href="regulations.html" class="hover:text-primary transition-colors py-1">规章制度</a>
+                <a href="join.html" class="hover:text-primary transition-colors py-1">加入我们</a>
+                <a href="thanks.html" class="hover:text-primary transition-colors py-1">特别感谢</a>
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button class="md:hidden text-2xl" id="menuBtn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div class="md:hidden hidden bg-dark border-t border-gray-800" id="mobileMenu">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="index.html" class="hover:text-primary transition-colors py-2">首页</a>
+                <a href="about.html" class="hover:text-primary transition-colors py-2">关于我们</a>
+                <a href="activities.html" class="hover:text-primary transition-colors py-2">社团活动</a>
+                <a href="culture.html" class="hover:text-primary transition-colors py-2">社团文化</a>
+                <a href="council.html" class="text-primary py-2">理事会</a>
+                <a href="regulations.html" class="hover:text-primary transition-colors py-2">规章制度</a>
+                <a href="join.html" class="hover:text-primary transition-colors py-2">加入我们</a>
+                <a href="thanks.html" class="text-primary py-2">特别感谢</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面标题 -->
+    <section class="pt-32 pb-16 px-4 border-b border-gray-800">
+        <div class="container mx-auto max-w-6xl">
+            <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold mb-4">理事会成员</h1>
+            <p class="text-gray-400 max-w-3xl mb-4">
+                逐星科技社各届理事会成员，负责社团的组织管理与发展规划
+            </p>
+            <p class="text-gray-500 text-sm italic">
+                理事会成员头像为理事会成员自行上传，如有侵权问题请及时联系网站管理员
+            </p>
+        </div>
+    </section>
+
+    <!-- 理事会成员 -->
+    <section class="py-16 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <!-- 2025届（第二届） -->
+            <div class="mb-20">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+                    <h2 class="text-2xl font-bold">2025届（第二届）</h2>
+                    <button class="view-all-btn mt-4 md:mt-0 px-5 py-2 bg-primary hover:bg-primary/80 rounded-lg transition-all" data-term="2025">
+                        查看全部 <i class="fa fa-chevron-down ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- 2025届社长（默认显示） -->
+                <div class="grid grid-cols-1 md:grid-cols-1 gap-8 mb-8">
+                    <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                        <div class="member-avatar mx-auto mb-4">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-1">肖炜</h3>
+                        <p class="text-primary mb-4">社长</p>
+                        <p class="text-gray-300 max-w-md mx-auto">
+                            负责社团全面工作，制定社团发展规划，协调各部门工作，代表社团对外交流。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2025届完整名单（默认隐藏） -->
+                <div class="term-content" id="2025-content">
+                    <!-- 副社长 -->
+                    <h3 class="text-xl font-bold mb-6 text-center">副社长</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">聂瑾萱</h3>
+                            <p class="text-primary mb-4">副社长</p>
+                            <p class="text-gray-300">
+                                协助社长处理社团日常工作，分管特定部门，在社长不在时代理社长职责。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <img src="images/张庆果.JPG" alt="张庆果">
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">张庆果</h3>
+                            <p class="text-primary mb-4">副社长</p>
+                            <p class="text-gray-300">
+                                协助社长处理社团日常工作，分管特定部门，在社长不在时代理社长职责。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 各小组组长 -->
+                    <h3 class="text-xl font-bold mb-6 text-center">各小组组长</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">贾冉</h3>
+                            <p class="text-primary mb-4">建模组组长</p>
+                            <p class="text-gray-300">
+                                负责建模组日常教学与项目管理，组织建模技术学习与交流活动。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">蒋安心</h3>
+                            <p class="text-primary mb-4">人员管理组组长</p>
+                            <p class="text-gray-300">
+                                负责人员招募、信息管理与社员沟通，保障社团人员稳定发展。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">蒋佳玲</h3>
+                            <p class="text-primary mb-4">互联网账号管理组组长</p>
+                            <p class="text-gray-300">
+                                负责社团官方账号运营与维护，提升社团线上影响力。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">李嘉良</h3>
+                            <p class="text-primary mb-4">电子音乐组组长</p>
+                            <p class="text-gray-300">
+                                负责电子音乐制作教学与创作指导，组织音乐交流活动。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">罗梦成</h3>
+                            <p class="text-primary mb-4">编程组组长</p>
+                            <p class="text-gray-300">
+                                负责编程技术教学与项目开发，组织编程学习与竞赛准备。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">倪新栋</h3>
+                            <p class="text-primary mb-4">原画组组长</p>
+                            <p class="text-gray-300">
+                                负责原画创作教学与视觉设计指导，组织美术作品交流活动。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <img src="images/舒博雅.png" alt="舒博雅">
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">舒博雅</h3>
+                            <p class="text-primary mb-4">财务组组长</p>
+                            <p class="text-gray-300">
+                                负责社团财务管理与物资统计，确保经费合理使用与透明公开。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">王祥</h3>
+                            <p class="text-primary mb-4">活动策划组组长</p>
+                            <p class="text-gray-300">
+                                负责社团活动策划与组织实施，提升社团凝聚力与影响力。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">待定/已毕业</h3>
+                            <p class="text-primary mb-4">科创组组长</p>
+                            <p class="text-gray-300">
+                                负责科创项目指导与创新实践，组织科技探索与竞赛活动。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">待定/已毕业</h3>
+                            <p class="text-primary mb-4">人工智能研究组组长</p>
+                            <p class="text-gray-300">
+                                负责人工智能技术研究与应用开发，组织相关学习与项目实践。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">待定/已毕业</h3>
+                            <p class="text-primary mb-4">绩效评定组组长</p>
+                            <p class="text-gray-300">
+                                负责社员表现评估与奖惩执行，保障社团管理公平公正。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">待定/已毕业</h3>
+                            <p class="text-primary mb-4">宣传与活动实践组组长</p>
+                            <p class="text-gray-300">
+                                负责社团宣传材料制作与活动落地执行，提升社团知名度。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">待定/已毕业</h3>
+                            <p class="text-primary mb-4">文书组组长</p>
+                            <p class="text-gray-300">
+                                负责社团文件起草与档案管理，保障社团运营规范有序。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2024届（第一届） -->
+            <div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+                    <h2 class="text-2xl font-bold">2024届（第一届）</h2>
+                    <button class="view-all-btn mt-4 md:mt-0 px-5 py-2 bg-primary hover:bg-primary/80 rounded-lg transition-all" data-term="2024">
+                        查看全部 <i class="fa fa-chevron-down ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- 2024届社长（默认显示） -->
+                <div class="grid grid-cols-1 md:grid-cols-1 gap-8 mb-8">
+                    <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                        <div class="member-avatar mx-auto mb-4">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-1">易友轩</h3>
+                        <p class="text-primary mb-4">社长</p>
+                        <p class="text-gray-300 max-w-md mx-auto">
+                            负责社团全面工作，制定社团发展规划，协调各部门工作，代表社团对外交流。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2024届完整名单（默认隐藏） -->
+                <div class="term-content" id="2024-content">
+                    <!-- 副社长 -->
+                    <h3 class="text-xl font-bold mb-6 text-center">副社长</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">舒文泉</h3>
+                            <p class="text-primary mb-4">副社长</p>
+                            <p class="text-gray-300">
+                                协助社长处理社团日常工作，分管特定部门，在社长不在时代理社长职责。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <img src="images/张庆果.JPG" alt="张庆果">
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">张庆果</h3>
+                            <p class="text-primary mb-4">副社长</p>
+                            <p class="text-gray-300">
+                                协助社长处理社团日常工作，分管特定部门，在社长不在时代理社长职责。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 责任部 -->
+                    <h3 class="text-xl font-bold mb-6 text-center">责任部</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">李浩宇</h3>
+                            <p class="text-primary mb-4">责任部部长</p>
+                            <p class="text-gray-300">
+                                负责责任部全面工作，组织社团活动，管理社团宣传与文书工作。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">李宇</h3>
+                            <p class="text-primary mb-4">责任部副部长</p>
+                            <p class="text-gray-300">
+                                协助部长处理责任部工作，分管特定小组，确保各项工作顺利开展。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">刘欣</h3>
+                            <p class="text-primary mb-4">责任部副部长</p>
+                            <p class="text-gray-300">
+                                协助部长处理责任部工作，分管特定小组，确保各项工作顺利开展。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 责任部顾问 -->
+                    <h3 class="text-xl font-bold mb-6 text-center">责任部顾问</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-1 gap-8 mb-12">
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">王瑞</h3>
+                            <p class="text-primary mb-4">责任部顾问</p>
+                            <p class="text-gray-300 max-w-md mx-auto">
+                                为责任部工作提供指导和建议，协助解决工作中遇到的问题。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 人事部 -->
+                    <h3 class="text-xl font-bold mb-6 text-center">人事部</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">李宏伟</h3>
+                            <p class="text-primary mb-4">人事部部长</p>
+                            <p class="text-gray-300">
+                                负责人事部全面工作，管理社员信息，组织招新，负责社团财务管理。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">吕锦杨</h3>
+                            <p class="text-primary mb-4">人事部副部长</p>
+                            <p class="text-gray-300">
+                                协助部长处理人事部工作，分管特定工作内容，确保人事管理有序进行。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 技术部 -->
+                    <h3 class="text-xl font-bold mb-6 text-center">技术部</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">李俊杰</h3>
+                            <p class="text-primary mb-4">技术部部长</p>
+                            <p class="text-gray-300">
+                                负责技术部全面工作，制定技术学习计划，组织技术培训，带领团队开展技术项目。
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/30 rounded-xl p-6 text-center member-card">
+                            <div class="member-avatar mx-auto mb-4">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-1">陈宏亮</h3>
+                            <p class="text-primary mb-4">技术部副部长</p>
+                            <p class="text-gray-300">
+                                协助部长处理技术部工作，分管特定部门特定技术小组，组织技术交流活动。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-12 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="flex flex-col md:flex-row justify-between mb-10">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <img src="images/第一版团标.png" alt="逐星科技社团标" class="w-20 h-15 mr-3">
+                        <h3 class="text-xl font-bold">逐星科技社</h3>
+                    </div>
+                    <p class="text-gray-400 max-w-md">
+                        探索未知、勇敢创新，逐星科技社致力于为每一位对科学与技术怀有热情的学生提供广阔的学习平台。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+                        <ul class="space-y-2">
+                            <li><a href="index.html" class="text-gray-400 hover:text-primary transition-colors">首页</a></li>
+                            <li><a href="about.html" class="text-gray-400 hover:text-primary transition-colors">关于我们</a></li>
+                            <li><a href="activities.html" class="text-gray-400 hover:text-primary transition-colors">社团活动</a></li>
+                            <li><a href="join.html" class="text-gray-400 hover:text-primary transition-colors">加入我们</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">资源中心</h4>
+                        <ul class="space-y-2">
+                            <li><a href="regulations.html" class="text-gray-400 hover:text-primary transition-colors">规章制度</a></li>
+                            <li><a href="culture.html" class="text-gray-400 hover:text-primary transition-colors">社团文化</a></li>
+                            <li><a href="council.html" class="text-gray-400 hover:text-primary transition-colors">理事会成员</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fa fa-envelope text-primary mr-2"></i>
+                                <a href="mailto:zhuxing@example.com" class="text-gray-400 hover:text-primary transition-colors">boluochuixue@outlook.com</a>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-qq text-primary mr-2"></i>
+                                <span class="text-gray-400">1465153649</span>
+                            </li>
+                            <li class="flex items-center">
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2024 逐星科技社 版权所有 | 新宁一中逐星科技合作社</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-3');
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2');
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // 查看全部按钮功能
+        document.querySelectorAll('.view-all-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const term = this.getAttribute('data-term');
+                const content = document.getElementById(`${term}-content`);
+                const icon = this.querySelector('i');
+
+                content.classList.toggle('active');
+
+                if (content.classList.contains('active')) {
+                    this.innerHTML = '收起 <i class="fa fa-chevron-up ml-1"></i>';
+                } else {
+                    this.innerHTML = '查看全部 <i class="fa fa-chevron-down ml-1"></i>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
